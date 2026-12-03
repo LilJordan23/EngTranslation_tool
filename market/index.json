@@ -40,7 +40,7 @@
   },
   "plugins": [
     {
-      "name": "scitrans",
+      "name": "scitrans-dsh",
       "title": {
         "en": "SciTrans",
         "zh": "SciTrans 论文翻译"
