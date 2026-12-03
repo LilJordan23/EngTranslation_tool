@@ -70,7 +70,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/LilJordan23/EngTranslation_tool",
-            "commit": "0000000000000000000000000000000000000000"
+            "commit": "62b1572c640038830b96578eafeb5e745e8a7549"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0"
