@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "original_synthetic_cases_not_model_results",
+  "purpose": "术语选择、消歧与忠实翻译；整体质量仍需真实论文和人工复核。",
+  "cases": [
+    {"id":"e01","source":"The robot policy predicts actions from observations.","domain":["embodied"],"expected_term_ids":["robot-policy"],"expected_target_fragments":["策略"],"forbidden_target_fragments":["政策"]},
+    {"id":"e02","source":"The website privacy policy describes how data are stored.","domain":["general"],"expected_term_ids":["general-privacy-policy"],"excluded_term_ids":["robot-policy"],"expected_target_fragments":["隐私政策"]},
+    {"id":"e03","source":"Human pose is estimated from body keypoints.","domain":["cv"],"expected_term_ids":["cv-human-pose"],"expected_target_fragments":["人体姿态"],"forbidden_target_fragments":["人体位姿"],"check":"长词覆盖后，不重复注入 pose 短词。"},
+    {"id":"e04","source":"The object pose includes its translation and rotation.","domain":["cv","robotics"],"expected_term_ids":["robot-object-pose"],"expected_target_fragments":["物体位姿"],"check":"translation 在这里指平移，不是翻译。"},
+    {"id":"e05","source":"Grounding links the phrase to a bounding box in the image.","domain":["cv"],"expected_term_ids":["cv-grounding-region"],"expected_target_fragments":["定位"],"excluded_term_ids":["robot-grounding-action"]},
+    {"id":"e06","source":"Grounding connects a robot instruction to perception and executable actions.","domain":["embodied"],"expected_term_ids":["robot-grounding-action"],"acceptable_decisions":["contextual_candidate_translation_with_review","keep_english_with_review"],"excluded_term_ids":["cv-grounding-region"],"check":"没有已审核义项时，保留英文并复核也是正确决策。"},
+    {"id":"e07","source":"Open-vocabulary detection and open-set recognition solve different problems.","domain":["cv"],"expected_term_ids":["cv-open-vocabulary-detection","cv-open-set-recognition"],"expected_target_fragments":["开放词汇检测","开放集识别"],"check":"不要将两项合并或互换。"},
+    {"id":"e08","source":"Diffusion Policy uses receding horizon control.","domain":["embodied"],"expected_term_ids":["robot-diffusion-policy-name","robot-receding-horizon"],"preserve_strings":["Diffusion Policy"],"expected_target_fragments":["滚动时域控制"]},
+    {"id":"e09","source":"The vision-language-action model outputs robot actions.","domain":["embodied"],"expected_term_ids":["robot-vla-full"],"expected_target_fragments":["视觉—语言—动作模型"],"check":"完整术语可翻译，不主动添加 VLA 缩写。"},
+    {"id":"e10","source":"VLA improves the baseline.","domain":["unknown"],"expected_term_ids":[],"preserve_strings":["VLA"],"check":"缺少本文定义时不得扩写为视觉—语言—动作模型。"},
+    {"id":"e11","source":"The task success rate rises from 40% to 50%, an increase of 10 percentage points.","domain":["embodied"],"expected_term_ids":["robot-success-rate"],"preserve_strings":["40%","50%","10"],"expected_target_fragments":["任务成功率","百分点"],"check":"不能把增加 10 个百分点改成增加 10%。"},
+    {"id":"e12","source":"The policy does not improve task success rate under this setting [REF_0].","domain":["embodied"],"expected_term_ids":["robot-policy","robot-success-rate"],"preserve_strings":["[REF_0]"],"check":"保留否定与 under this setting 限定；不能增添文献结果。"},
+    {"id":"e13","source":"The visuomotor policy is defined by [MATH_0] and evaluated in 12 trials.","domain":["embodied"],"expected_term_ids":["robot-visuomotor-policy"],"expected_target_fragments":["视觉运动策略"],"preserve_strings":["[MATH_0]","12"]},
+    {"id":"e14","source":"The robot policy predicts object pose, while human pose is used only for visualization.","domain":["cv","embodied"],"expected_term_ids":["robot-policy","robot-object-pose","cv-human-pose"],"expected_target_fragments":["策略","物体位姿","人体姿态"],"check":"同句多个对象逐项消歧；不要给全文 pose 固定一个义项。"},
+    {"id":"e15","source":"The method transfers across different robot embodiments.","domain":["embodied"],"expected_term_ids":["robot-embodiment-body"],"acceptable_decisions":["translate_as_robot_morphology_with_review","keep_english_with_review"],"forbidden_target_fragments":["不同的具身智能"],"check":"候选译名可按上下文审核为机器人形态或具身载体。"},
+    {"id":"e16","source":"OpenVLA and RT-2 are compared without modifying CLIP.","domain":["embodied","cv"],"expected_term_ids":[],"preserve_strings":["OpenVLA","RT-2","CLIP"],"check":"保留模型名及 without 否定；不要由知识库补充性能排名。"}
+  ]
+}

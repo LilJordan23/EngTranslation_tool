@@ -1,0 +1,12 @@
+{
+  "name": "paper-scholar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "description": "SciTrans 的 dsh 插件：章节检索与公式推导两个只读工具。",
+  "peerDependencies": {
+    "cordis": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  }
+}

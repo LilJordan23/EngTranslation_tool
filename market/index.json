@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "title": {
+    "en": "SciTrans",
+    "zh": "SciTrans 论文翻译"
+  },
+  "description": {
+    "en": "Paper translation and AI reading for DeepSeek Harness",
+    "zh": "DeepSeek Harness 论文翻译与 AI 阅读"
+  },
+  "metadata": {
+    "categories": {
+      "research": {
+        "title": {
+          "en": "Research",
+          "zh": "科研阅读"
+        }
+      }
+    },
+    "labels": {
+      "pdf": {
+        "title": {
+          "en": "PDF",
+          "zh": "PDF"
+        }
+      },
+      "translation": {
+        "title": {
+          "en": "Translation",
+          "zh": "翻译"
+        }
+      },
+      "ai-reading": {
+        "title": {
+          "en": "AI Reading",
+          "zh": "AI 阅读"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "scitrans",
+      "title": {
+        "en": "SciTrans",
+        "zh": "SciTrans 论文翻译"
+      },
+      "description": {
+        "en": "Translate papers in place and read them with summaries, close reading, mind maps, and AI Q&A.",
+        "zh": "原位翻译英文论文，并在一处完成总结、精读、脑图和 AI 追问。"
+      },
+      "icon": "icons/scitrans.svg",
+      "author": "LilJordan23",
+      "homepage": "https://github.com/LilJordan23/EngTranslation_tool#readme",
+      "repository": {
+        "url": "https://github.com/LilJordan23/EngTranslation_tool"
+      },
+      "metadata": {
+        "category": "research",
+        "labels": [
+          "pdf",
+          "translation",
+          "ai-reading"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.7",
+          "publishTimestamp": 1796266147,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/LilJordan23/EngTranslation_tool",
+            "commit": "0000000000000000000000000000000000000000"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}

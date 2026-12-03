@@ -1,0 +1,18 @@
+# 后端运行与测试依赖（均为纯 CPU，无需 GPU / torch）
+# 安装：python -m pip install -r requirements.txt
+
+pymupdf>=1.27.2          # 版面抽取 + PDF 回填（fitz）
+fastapi>=0.138.1         # 网关层
+uvicorn>=0.49.0          # ASGI 服务器
+httpx>=0.25.2            # 模型调用（异步）
+pydantic>=2.13.3         # 请求/响应模型
+python-multipart>=0.0.32 # POST /api/documents 的分块上传
+
+# 扫描件/文字转曲件的 OCR。已内置进 exe（扫描页默认可用），源码安装也会带上：
+# RapidOCR 3.x（Apache-2.0）+ onnxruntime（MIT），自带 PP-OCRv6 模型，约 100MB。
+# 不想装可删掉这两行；运行时设 OCR_ENGINE=off 同样不会加载引擎。
+rapidocr>=3.10
+onnxruntime>=1.17
+
+# 仅测试需要
+pytest>=9.1.1

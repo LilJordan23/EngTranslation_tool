@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------- Secrets and local configuration
+# .env files usually contain API keys and must never be committed.
+.env
+.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------------------------------------------------------------- Runtime data
+# Uploaded PDFs, extracted layouts, translations, SQLite databases and glossaries live here.
+# They are user data and are not included in the public source tree.
+workspace/*
+# Never commit credential files, even when they are stored in a nested directory.
+workspace/settings.json
+*.db
+*.db-shm
+*.db-wal
+# Local annotations may contain paper text and page screenshots.
+workspace/labels/
+# Keep development notes, evaluation reports and design drafts local.
+docs/
+
+# ---------------------------------------------------------------- Generated files
+# Per-page PNG files rendered from proj.pdf are intermediate artifacts.
+_pages/
+
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.venv-build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------- Build output
+# build/ contains local PyInstaller executables and intermediate files.
+build/
+# Local backups created by the Windows permission diagnostic script.
+acl-recovery/
+
+# ---------------------------------------------------------------- Frontend
+node_modules/
+plugins/*/node_modules/
+frontend/dist/
+# Git installs do not build the frontend, so the generated web/ directory is committed.
+market/*.tgz
+frontend/npm_install.log
+*.tsbuildinfo
+# Blackadder ITC is a commercial font and is not redistributed.
+frontend/public/fonts/
+
+# ---------------------------------------------------------------- Local DSH state
+.dsh/
+dsh-scitrans-*.tgz
+
+# ---------------------------------------------------------------- Logs
+# Runtime logs often contain local absolute paths.
+*.log
+
+# ---------------------------------------------------------------- Local source material
+# Design drafts, reports, paper PDFs and UI screenshots are local inputs.
+/最后准备.pdf
+/proj.pdf
+/ui-concept.png
+
+# ---------------------------------------------------------------- Editors and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

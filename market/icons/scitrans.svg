@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SciTrans">
+  <rect width="128" height="128" rx="24" fill="#f6f7f9"/>
+  <path d="M31 24h47l19 19v61H31z" fill="#ffffff" stroke="#1f2937" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M78 24v20h19" fill="none" stroke="#1f2937" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M44 55h38M44 68h38M44 81h24" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <path d="M18 43v55h56" fill="none" stroke="#8e1b26" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m86 86 13 12-13 12" fill="none" stroke="#8e1b26" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

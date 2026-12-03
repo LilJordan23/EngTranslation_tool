@@ -1,0 +1,6 @@
+# DSH loads the host half from ".", then injects the browser half declared by
+# package.json#dsh.client. The host owns /scitrans, the Python service and all
+# data under $DSH_HOME/workspace/scitrans.
+- insert:
+    - id: scitrans
+      name: 'scitrans-dsh'

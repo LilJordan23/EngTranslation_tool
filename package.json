@@ -1,0 +1,69 @@
+{
+  "name": "scitrans-dsh",
+  "version": "0.2.7",
+  "description": "SciTrans - DeepSeek Harness plugin for paper translation, close reading, summaries and mind maps.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "./lib/index.js",
+  "scripts": {
+    "build:plugin": "npm --prefix frontend ci && npm --prefix frontend run build:plugin",
+    "test:host": "node --test test/*.test.js"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "web",
+    "backend/app/**/*.py",
+    "backend/requirements.txt",
+    "frontend/src",
+    "frontend/index.html",
+    "frontend/package.json",
+    "frontend/package-lock.json",
+    "frontend/tsconfig.json",
+    "frontend/vite.config.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses",
+    "market/icons"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "paper",
+    "pdf",
+    "translation",
+    "close-reading",
+    "mind-map"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LilJordan23/EngTranslation_tool.git"
+  },
+  "homepage": "https://github.com/LilJordan23/EngTranslation_tool#readme",
+  "bugs": {
+    "url": "https://github.com/LilJordan23/EngTranslation_tool/issues"
+  },
+  "author": "LilJordan23"
+}

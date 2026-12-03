@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "status": "candidate_example_review_before_import",
+  "entries": [
+    {"source":"object detection","target":"目标检测","case_sensitive":false,"note":"计算机视觉任务；候选译名，审核后导入。"},
+    {"source":"semantic segmentation","target":"语义分割","case_sensitive":false,"note":"像素级语义类别。"},
+    {"source":"instance segmentation","target":"实例分割","case_sensitive":false,"note":"区分各个对象实例。"},
+    {"source":"open-vocabulary detection","target":"开放词汇检测","case_sensitive":false,"note":"不要与开放集识别混同。"},
+    {"source":"open-vocabulary object detection","target":"开放词汇目标检测","case_sensitive":false,"note":"长短语优先于 open-vocabulary detection；不要与开放集识别混同。"},
+    {"source":"open-set recognition","target":"开放集识别","case_sensitive":false,"note":"不要与开放词汇检测混同。"},
+    {"source":"human pose","target":"人体姿态","case_sensitive":false,"note":"人体关键点／关节语境。"},
+    {"source":"object pose","target":"物体位姿","case_sensitive":false,"note":"物体的位置与朝向。"},
+    {"source":"imitation learning","target":"模仿学习","case_sensitive":false,"note":"机器人学习语境。"},
+    {"source":"behavior cloning","target":"行为克隆","case_sensitive":false,"note":"机器人学习语境。"},
+    {"source":"receding horizon control","target":"滚动时域控制","case_sensitive":false,"note":"控制语境。"},
+    {"source":"visuomotor policy","target":"视觉运动策略","case_sensitive":false,"note":"视觉观测到动作的策略。"},
+    {"source":"task success rate","target":"任务成功率","case_sensitive":false,"note":"实验指标；percentage points 必须译为百分点。"}
+  ]
+}

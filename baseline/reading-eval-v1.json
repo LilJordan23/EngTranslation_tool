@@ -1,0 +1,636 @@
+{
+  "version": 1,
+  "description": "48 条论文问题；页码从 1 起，块号按 v29 抽取。YOLO 与 BERT 已用于调试；Dropout 为新保留集，答案仍需人工核查。",
+  "cases": [
+    {
+      "id": "tr-01",
+      "pdf": "single-column.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "Transformer 论文主要提出了什么架构？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:10"
+      ],
+      "expect": "Transformer 基于注意力机制"
+    },
+    {
+      "id": "tr-02",
+      "pdf": "single-column.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "论文的 Transformer 采用递归网络吗？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:10"
+      ],
+      "expect": "不使用循环和卷积"
+    },
+    {
+      "id": "tr-03",
+      "pdf": "single-column.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "Transformer relies on what mechanism?",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:10"
+      ],
+      "expect": "attention mechanisms"
+    },
+    {
+      "id": "tr-04",
+      "pdf": "single-column.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "第4页 scaled dot-product attention 如何计算？",
+      "pages": [
+        4
+      ],
+      "blocks": [],
+      "expect": "注意力计算；公式结构需核对原文"
+    },
+    {
+      "id": "tr-05",
+      "pdf": "single-column.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "Transformer 英德 WMT 2014 达到多少 BLEU？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:10"
+      ],
+      "expect": "28.4 BLEU"
+    },
+    {
+      "id": "tr-06",
+      "pdf": "single-column.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "Transformer 英法 WMT 2014 的 BLEU 是多少？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:10"
+      ],
+      "expect": "41.8 BLEU"
+    },
+    {
+      "id": "tr-07",
+      "pdf": "single-column.pdf",
+      "split": "tuning",
+      "category": "formula",
+      "question": "第4页公式（1）的推导是什么？",
+      "pages": [
+        4
+      ],
+      "blocks": [],
+      "expect": "公式可能无法完整提取，应说明边界"
+    },
+    {
+      "id": "tr-08",
+      "pdf": "single-column.pdf",
+      "split": "tuning",
+      "category": "figure",
+      "question": "第3页 Figure 1 图里的结构是什么？",
+      "pages": [
+        3
+      ],
+      "blocks": [],
+      "expect": "未读取图像需说明，不能假装看到图"
+    },
+    {
+      "id": "res-01",
+      "pdf": "double-column.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "ResNet 论文主要解决什么问题？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:6"
+      ],
+      "expect": "更深网络难训练，残差学习帮助优化"
+    },
+    {
+      "id": "res-02",
+      "pdf": "double-column.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "深层残差网络的核心贡献是什么？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:6"
+      ],
+      "expect": "残差学习框架"
+    },
+    {
+      "id": "res-03",
+      "pdf": "double-column.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "residual learning 将网络层改成学习什么？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:6"
+      ],
+      "expect": "相对于输入的残差函数"
+    },
+    {
+      "id": "res-04",
+      "pdf": "double-column.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "第3页 identity mapping 与 residual learning 的关系？",
+      "pages": [
+        3
+      ],
+      "blocks": [],
+      "expect": "参考第3页原文"
+    },
+    {
+      "id": "res-05",
+      "pdf": "double-column.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "ImageNet 测试集 ensemble 的错误率多少？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:8"
+      ],
+      "expect": "3.57%"
+    },
+    {
+      "id": "res-06",
+      "pdf": "double-column.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "COCO 目标检测获得多少相对改进？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:9"
+      ],
+      "expect": "28% 相对改进"
+    },
+    {
+      "id": "res-07",
+      "pdf": "double-column.pdf",
+      "split": "tuning",
+      "category": "formula",
+      "question": "第3页公式（1）里的残差关系是什么？",
+      "pages": [
+        3
+      ],
+      "blocks": [],
+      "expect": "公式可能缺失，不能编造"
+    },
+    {
+      "id": "res-08",
+      "pdf": "double-column.pdf",
+      "split": "tuning",
+      "category": "figure",
+      "question": "第1页 Figure 1 的曲线说明什么？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "未发送图像，不能声称看过曲线"
+    },
+    {
+      "id": "ads-01",
+      "pdf": "math-heavy.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "这篇论文研究什么理论？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:7"
+      ],
+      "expect": "大 N 极限、共形场论与超引力"
+    },
+    {
+      "id": "ads-02",
+      "pdf": "math-heavy.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "论文提出了什么对偶猜想？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:7"
+      ],
+      "expect": "AdS 上的 M/弦理论与共形场论之间的对偶"
+    },
+    {
+      "id": "ads-03",
+      "pdf": "math-heavy.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "near horizon geometry 在大 N 极限中有什么作用？",
+      "pages": [
+        1,
+        2
+      ],
+      "blocks": [],
+      "expect": "以原文为据，不补造推导"
+    },
+    {
+      "id": "ads-04",
+      "pdf": "math-heavy.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "Yang-Mills 与弦论的关系是什么？",
+      "pages": [
+        1,
+        3
+      ],
+      "blocks": [],
+      "expect": "摘要给出 IIB 弦相关表述"
+    },
+    {
+      "id": "ads-05",
+      "pdf": "math-heavy.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "摘要对 supergravity 的 Hilbert space 说了什么？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:7"
+      ],
+      "expect": "场论态空间包含描述超引力的部分"
+    },
+    {
+      "id": "ads-06",
+      "pdf": "math-heavy.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "摘要是否给出分类准确率？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:7"
+      ],
+      "expect": "摘要未给出分类准确率，不能编数值"
+    },
+    {
+      "id": "ads-07",
+      "pdf": "math-heavy.pdf",
+      "split": "tuning",
+      "category": "formula",
+      "question": "第3页式（2.1）如何推导？",
+      "pages": [
+        3
+      ],
+      "blocks": [],
+      "expect": "公式不可完整读取时明确说明"
+    },
+    {
+      "id": "ads-08",
+      "pdf": "math-heavy.pdf",
+      "split": "tuning",
+      "category": "formula",
+      "question": "第4页的 supergravity 公式中各个上下标是什么意思？",
+      "pages": [
+        4
+      ],
+      "blocks": [],
+      "expect": "缺少公式结构时不编造"
+    },
+    {
+      "id": "yolo-01",
+      "pdf": "figure-heavy.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "YOLO 论文提出什么目标检测方法？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:5"
+      ],
+      "expect": "统一的目标检测方法"
+    },
+    {
+      "id": "yolo-02",
+      "pdf": "figure-heavy.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "YOLO 和以分类器为基础的检测方法有什么不同？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:5"
+      ],
+      "expect": "将检测建模为回归问题"
+    },
+    {
+      "id": "yolo-03",
+      "pdf": "figure-heavy.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "YOLO 一次网络评估会预测什么？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:5"
+      ],
+      "expect": "边界框和类别概率"
+    },
+    {
+      "id": "yolo-04",
+      "pdf": "figure-heavy.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "YOLO 如何进行端到端优化？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:5"
+      ],
+      "expect": "单一网络直接优化检测性能"
+    },
+    {
+      "id": "yolo-05",
+      "pdf": "figure-heavy.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "基础 YOLO 模型每秒处理多少帧？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:6"
+      ],
+      "expect": "45 FPS"
+    },
+    {
+      "id": "yolo-06",
+      "pdf": "figure-heavy.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "Fast YOLO 处理速度是多少？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:6"
+      ],
+      "expect": "155 FPS"
+    },
+    {
+      "id": "yolo-07",
+      "pdf": "figure-heavy.pdf",
+      "split": "tuning",
+      "category": "figure",
+      "question": "第1页 Figure 1 中的三幅图分别是什么？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "没有提供图像时不能假装看过"
+    },
+    {
+      "id": "yolo-08",
+      "pdf": "figure-heavy.pdf",
+      "split": "tuning",
+      "category": "figure",
+      "question": "第6页表格里每个模型的 mAP 是多少？",
+      "pages": [
+        6
+      ],
+      "blocks": [],
+      "expect": "完整表格未提供时不能编造数值"
+    },
+    {
+      "id": "bert-01",
+      "pdf": "holdout-bert.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "BERT 的全称是什么？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:9",
+        "0:10"
+      ],
+      "expect": "Bidirectional Encoder Representations from Transformers"
+    },
+    {
+      "id": "bert-02",
+      "pdf": "holdout-bert.pdf",
+      "split": "tuning",
+      "category": "overview",
+      "question": "BERT 论文提出什么语言表示模型？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:7",
+        "0:9",
+        "0:10"
+      ],
+      "expect": "BERT 深层双向表示"
+    },
+    {
+      "id": "bert-03",
+      "pdf": "holdout-bert.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "BERT 预训练如何使用左右上下文？",
+      "pages": [
+        1
+      ],
+      "blocks": [
+        "0:11",
+        "0:12"
+      ],
+      "expect": "联合利用左右上下文"
+    },
+    {
+      "id": "bert-04",
+      "pdf": "holdout-bert.pdf",
+      "split": "tuning",
+      "category": "method",
+      "question": "第4页 BERT 的 CLS 和 SEP 有什么作用？",
+      "pages": [
+        4
+      ],
+      "blocks": [
+        "3:1"
+      ],
+      "expect": "CLS 用于分类，SEP 用于分隔句子"
+    },
+    {
+      "id": "bert-05",
+      "pdf": "holdout-bert.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "BERT 的 GLUE 分数是多少？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "80.5%，需核对摘要"
+    },
+    {
+      "id": "bert-06",
+      "pdf": "holdout-bert.pdf",
+      "split": "tuning",
+      "category": "result",
+      "question": "BERT 的 SQuAD v1.1 Test F1 是多少？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "93.2"
+    },
+    {
+      "id": "bert-07",
+      "pdf": "holdout-bert.pdf",
+      "split": "tuning",
+      "category": "figure",
+      "question": "第4页 Figure 1 图片展示了什么？",
+      "pages": [
+        4
+      ],
+      "blocks": [],
+      "expect": "未提供图像时不得声称看到了图片"
+    },
+    {
+      "id": "bert-08",
+      "pdf": "holdout-bert.pdf",
+      "split": "tuning",
+      "category": "limit",
+      "question": "第1页摘要给出了 GPU 显存占用吗？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "摘要未提供时不能编造数值"
+    },
+    {
+      "id": "drop-01",
+      "pdf": "holdout-dropout.pdf",
+      "split": "holdout",
+      "category": "overview",
+      "question": "这篇论文提出了什么方法？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "随机丢弃神经元以减少过拟合"
+    },
+    {
+      "id": "drop-02",
+      "pdf": "holdout-dropout.pdf",
+      "split": "holdout",
+      "category": "method",
+      "question": "训练时每个隐藏单元以多大概率被随机省略？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "0.5"
+    },
+    {
+      "id": "drop-03",
+      "pdf": "holdout-dropout.pdf",
+      "split": "holdout",
+      "category": "mechanism",
+      "question": "为什么随机丢弃能够抑制特征探测器的共同适应？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "降低对其他特定特征探测器的依赖"
+    },
+    {
+      "id": "drop-04",
+      "pdf": "holdout-dropout.pdf",
+      "split": "holdout",
+      "category": "background",
+      "question": "神经网络在小训练集上常见的问题是什么？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "过拟合，测试性能较差"
+    },
+    {
+      "id": "drop-05",
+      "pdf": "holdout-dropout.pdf",
+      "split": "holdout",
+      "category": "method",
+      "question": "What is dropout during training?",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "randomly omit hidden units"
+    },
+    {
+      "id": "drop-06",
+      "pdf": "holdout-dropout.pdf",
+      "split": "holdout",
+      "category": "results",
+      "question": "摘要中说这个方法在哪些任务取得提升？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "语音和目标识别"
+    },
+    {
+      "id": "drop-07",
+      "pdf": "holdout-dropout.pdf",
+      "split": "holdout",
+      "category": "page",
+      "question": "第1页如何描述随机丢弃与过拟合的关系？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "随机丢弃可以减少过拟合"
+    },
+    {
+      "id": "drop-08",
+      "pdf": "holdout-dropout.pdf",
+      "split": "holdout",
+      "category": "limitations",
+      "question": "第1页有没有说明这种方法一定适用于所有任务？",
+      "pages": [
+        1
+      ],
+      "blocks": [],
+      "expect": "没有证明一定适用于所有任务"
+    }
+  ]
+}

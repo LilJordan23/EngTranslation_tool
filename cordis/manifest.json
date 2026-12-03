@@ -1,0 +1,406 @@
+{
+  "manifest_version": "1",
+  "id": "scitrans",
+  "title": "SciTrans Paper Reader",
+  "version": "0.2.7",
+  "status": "ready",
+  "discovery": "manual",
+  "summary": "Tool declarations for the local SciTrans HTTP API.",
+  "notes": [
+    "This file describes existing endpoints. It does not start a service or add runtime behavior.",
+    "The default server is local-only and has no authentication. Exposing it beyond localhost is the host's responsibility.",
+    "Windows uses start.bat. macOS uses start_mac.command."
+  ],
+  "server": {
+    "base_url": "http://localhost:8000",
+    "api_prefix": "/api",
+    "start": "start_mac.command",
+    "health": "/api/health",
+    "auth": "none"
+  },
+  "conventions": {
+    "job_id": "Job identifier returned when a PDF is uploaded.",
+    "block_id": "Zero-based page and block address in the form <page>:<index>.",
+    "status_codes": {
+      "404": "Job or annotation not found.",
+      "409": "The job is not ready or the requested block is unavailable.",
+      "413": "The uploaded file is larger than 64 MB.",
+      "415": "The uploaded file is not a PDF.",
+      "422": "A request parameter is invalid.",
+      "502": "The upstream model request failed."
+    },
+    "cost": "Tools marked calls_model can make a billable model request."
+  },
+  "tools": [
+    {
+      "name": "scitrans_health",
+      "title": "Health and model status",
+      "method": "GET",
+      "path": "/api/health",
+      "params": [],
+      "returns": "HealthOut",
+      "errors": [],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_list_jobs",
+      "title": "List jobs",
+      "method": "GET",
+      "path": "/api/jobs",
+      "params": [
+        { "name": "limit", "in": "query", "type": "integer", "required": false, "default": 50, "range": "1..200" }
+      ],
+      "returns": "JobOut[]",
+      "errors": [],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_get_job",
+      "title": "Get job status",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "JobOut",
+      "errors": [404],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_upload_pdf",
+      "title": "Upload a PDF and start translation",
+      "method": "POST",
+      "path": "/api/documents",
+      "params": [
+        { "name": "file", "in": "multipart", "type": "file", "required": true, "accept": "application/pdf", "max_bytes": 67108864 }
+      ],
+      "returns": "JobOut",
+      "success_status": 201,
+      "errors": [413, 415],
+      "safety": ["calls_model", "writes_workspace", "costs_money"]
+    },
+    {
+      "name": "scitrans_cancel_job",
+      "title": "Cancel a job",
+      "method": "POST",
+      "path": "/api/jobs/{job_id}/cancel",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "CancelResultOut",
+      "errors": [404],
+      "safety": ["writes_workspace"]
+    },
+    {
+      "name": "scitrans_resume_job",
+      "title": "Resume a job",
+      "method": "POST",
+      "path": "/api/jobs/{job_id}/resume",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "allow_degraded", "in": "body", "type": "boolean", "required": false, "default": false }
+      ],
+      "returns": "ResumeResultOut",
+      "errors": [404],
+      "safety": ["calls_model", "writes_workspace"]
+    },
+    {
+      "name": "scitrans_delete_job",
+      "title": "Delete a job and its output",
+      "method": "DELETE",
+      "path": "/api/jobs/{job_id}",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "DeleteResultOut",
+      "errors": [404],
+      "safety": ["destructive", "writes_workspace"]
+    },
+    {
+      "name": "scitrans_job_outline",
+      "title": "Get the document outline",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/outline",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "OutlineOut",
+      "errors": [404, 409],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_search",
+      "title": "Search the paper",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/search",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "q", "in": "query", "type": "string", "required": true },
+        { "name": "limit", "in": "query", "type": "integer", "required": false, "default": 5, "range": "1..20" }
+      ],
+      "returns": "SearchOut",
+      "errors": [404, 409, 422],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_focus",
+      "title": "Explain or summarize a block",
+      "method": "POST",
+      "path": "/api/jobs/{job_id}/focus",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "block_id", "in": "body", "type": "string", "required": true, "format": "<page>:<index>" },
+        { "name": "mode", "in": "body", "type": "string", "required": false, "default": "explain", "enum": ["explain", "summarize"] }
+      ],
+      "returns": "FocusOut",
+      "errors": [404, 409, 422, 502],
+      "safety": ["calls_model", "costs_money"]
+    },
+    {
+      "name": "scitrans_chat",
+      "title": "Ask questions about the paper",
+      "method": "POST",
+      "path": "/api/jobs/{job_id}/chat",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "question", "in": "body", "type": "string", "required": true },
+        { "name": "history", "in": "body", "type": "array", "required": false }
+      ],
+      "returns": "ChatOut",
+      "errors": [404, 409, 422, 502],
+      "safety": ["calls_model", "costs_money"]
+    },
+    {
+      "name": "scitrans_block_action",
+      "title": "Keep, retranslate, ignore or restore a block",
+      "method": "POST",
+      "path": "/api/jobs/{job_id}/blocks",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "block_id", "in": "body", "type": "string", "required": true, "format": "<page>:<index>" },
+        { "name": "action", "in": "body", "type": "string", "required": true, "enum": ["keep", "retranslate", "ignore", "restore"] }
+      ],
+      "returns": "BlockActionResultOut",
+      "errors": [404, 409, 422],
+      "safety": ["calls_model"]
+    },
+    {
+      "name": "scitrans_list_annotations",
+      "title": "List annotations",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/annotations",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "AnnotationListOut",
+      "errors": [404],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_create_annotation",
+      "title": "Create an annotation",
+      "method": "POST",
+      "path": "/api/jobs/{job_id}/annotations",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "block_id", "in": "body", "type": "string", "required": true, "format": "<page>:<index>" },
+        { "name": "body", "in": "body", "type": "string", "required": true, "max_length": 2000 },
+        { "name": "tag", "in": "body", "type": "string", "required": false, "default": "note", "enum": ["note", "issue", "suggestion"] }
+      ],
+      "returns": "AnnotationOut",
+      "errors": [404, 409, 422],
+      "safety": ["writes_workspace"]
+    },
+    {
+      "name": "scitrans_update_annotation",
+      "title": "Update an annotation",
+      "method": "PATCH",
+      "path": "/api/jobs/{job_id}/annotations/{annotation_id}",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "annotation_id", "in": "path", "type": "string", "required": true },
+        { "name": "body", "in": "body", "type": "string", "required": false, "max_length": 2000 },
+        { "name": "tag", "in": "body", "type": "string", "required": false, "enum": ["note", "issue", "suggestion"] }
+      ],
+      "returns": "AnnotationOut",
+      "errors": [404, 422],
+      "safety": ["writes_workspace"]
+    },
+    {
+      "name": "scitrans_delete_annotation",
+      "title": "Delete an annotation",
+      "method": "DELETE",
+      "path": "/api/jobs/{job_id}/annotations/{annotation_id}",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "annotation_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "AnnotationDeleteOut",
+      "errors": [404],
+      "safety": ["writes_workspace"]
+    },
+    {
+      "name": "scitrans_export_annotations",
+      "title": "Export annotations",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/annotations/export",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "fmt", "in": "query", "type": "string", "required": false, "default": "markdown", "enum": ["markdown", "csv"] }
+      ],
+      "returns": "file",
+      "content_types": ["text/markdown; charset=utf-8", "text/csv; charset=utf-8"],
+      "errors": [404, 422],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_bilingual_pdf",
+      "title": "Create a bilingual PDF",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/bilingual",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true },
+        { "name": "mode", "in": "query", "type": "string", "required": false, "default": "side", "enum": ["side", "stack"] }
+      ],
+      "returns": "file",
+      "content_types": ["application/pdf"],
+      "errors": [404, 409, 422],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_job_layout",
+      "title": "Get the extracted layout",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/layout",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "DocumentLayoutOut",
+      "errors": [404, 409],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_job_translations",
+      "title": "Get block translations",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/translations",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "TranslationsOut",
+      "errors": [404, 409],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_job_source",
+      "title": "Download the source PDF",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/source",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "file",
+      "content_types": ["application/pdf"],
+      "errors": [404],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_job_download",
+      "title": "Download the translated PDF",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/download",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "file",
+      "content_types": ["application/pdf"],
+      "errors": [404, 409],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_job_events",
+      "title": "Stream job status",
+      "kind": "stream",
+      "method": "GET",
+      "path": "/api/jobs/{job_id}/events",
+      "params": [
+        { "name": "job_id", "in": "path", "type": "string", "required": true }
+      ],
+      "returns": "text/event-stream",
+      "errors": [404],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_get_settings",
+      "title": "Get model settings",
+      "method": "GET",
+      "path": "/api/settings",
+      "params": [],
+      "returns": "ModelSettingsOut",
+      "errors": [],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_put_settings",
+      "title": "Update model settings",
+      "method": "PUT",
+      "path": "/api/settings",
+      "params": [
+        { "name": "api_key", "in": "body", "type": "string", "required": false },
+        { "name": "chat_model", "in": "body", "type": "string", "required": false }
+      ],
+      "returns": "ModelSettingsOut",
+      "errors": [422],
+      "safety": ["writes_credentials", "writes_workspace"]
+    },
+    {
+      "name": "scitrans_get_glossary",
+      "title": "Get the glossary",
+      "method": "GET",
+      "path": "/api/glossary",
+      "params": [],
+      "returns": "GlossaryPayloadOut",
+      "errors": [],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_put_glossary",
+      "title": "Replace the glossary",
+      "method": "PUT",
+      "path": "/api/glossary",
+      "params": [
+        { "name": "entries", "in": "body", "type": "array", "required": true }
+      ],
+      "returns": "GlossaryPayloadOut",
+      "errors": [422],
+      "safety": ["writes_workspace"]
+    },
+    {
+      "name": "scitrans_paper_sections",
+      "title": "Get paper sections",
+      "method": "GET",
+      "path": "/api/papers/{paper_id}/sections",
+      "params": [
+        { "name": "paper_id", "in": "path", "type": "string", "required": true, "format": "job_id" },
+        { "name": "query", "in": "query", "type": "string", "required": false, "default": "" }
+      ],
+      "returns": "PaperSectionsOut",
+      "errors": [404, 409],
+      "safety": ["read_only"]
+    },
+    {
+      "name": "scitrans_reasoning",
+      "title": "Run a reasoning request",
+      "method": "POST",
+      "path": "/api/llm/reasoning",
+      "params": [
+        { "name": "model", "in": "body", "type": "string", "required": false },
+        { "name": "messages", "in": "body", "type": "array", "required": false },
+        { "name": "prompt", "in": "body", "type": "string", "required": false }
+      ],
+      "returns": "ReasoningOut",
+      "errors": [409, 422, 502],
+      "safety": ["calls_model"]
+    }
+  ]
+}

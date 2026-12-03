@@ -1,0 +1,7 @@
+# 统一行尾：源码 LF，Windows 脚本 CRLF。CI 在 Linux/Windows 两端跑，靠它避免假差异。
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.pdf binary
